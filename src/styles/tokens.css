@@ -1,0 +1,256 @@
+/* ==========================================================================
+   TETRA Design Tokens — runtime CSS custom properties
+   Canonical mirror: docs/phase-0/design-tokens.json
+   Checked by: scripts/check-tokens.mjs
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Neutrals & canvas ---------- */
+  --white: #ffffff;
+  --canvas-soft: #f7f9fc;
+  --canvas-tint: #f1f5fa;
+  --canvas-wash: #f8fbff;
+
+  /* ---------- Ink ---------- */
+  --ink-900: #0e223d;
+  --ink-700: #33475f;
+  --ink-600: #5c6e84;
+  --ink-500: #7b8ba0;
+  --ink-400: #a3b0c0;
+  --ink-300: #cbd5e1;
+  --ink-200: #e2e8f0;
+
+  /* ---------- Brand core (infra / models / primary) ---------- */
+  --brand-950: #071528;
+  --brand-900: #0b213f;
+  --brand-800: #11335e;
+  --brand-700: #17477f;
+  --brand-600: #1f5fbf;
+  --brand-500: #2f74d8;
+  --brand-400: #5b97eb;
+  --brand-200: #bbd4f8;
+  --brand-100: #e4eefc;
+  --brand-50: #f2f7fe;
+
+  /* ---------- Module: آسیاب (turquoise) ---------- */
+  --asiyab-50: #f0fafb;
+  --asiyab-100: #ddf4f6;
+  --asiyab-200: #b7e6eb;
+  --asiyab-500: #18a9b5;
+  --asiyab-600: #0a909d;
+  --asiyab-700: #087a86;
+
+  /* ---------- Module: بجور (teal-green) ---------- */
+  --bejoor-50: #f1faf6;
+  --bejoor-100: #dff3ec;
+  --bejoor-200: #b5e2d2;
+  --bejoor-500: #2c9f84;
+  --bejoor-600: #1a836a;
+  --bejoor-700: #146b55;
+
+  /* ---------- Module: راوی (soft violet) ---------- */
+  --ravi-50: #f6f4fd;
+  --ravi-100: #ece9fb;
+  --ravi-200: #d6d0f7;
+  --ravi-500: #8173e0;
+  --ravi-600: #6657ce;
+  --ravi-700: #5142b8;
+
+  /* ---------- Module: دستیار سپیدار (subtle amber) ---------- */
+  --sepidar-50: #fef9f1;
+  --sepidar-100: #fbf0dc;
+  --sepidar-200: #f5ddb4;
+  --sepidar-500: #d99a2e;
+  --sepidar-600: #b7791f;
+  --sepidar-700: #8f5b0d;
+
+  /* ---------- Status ---------- */
+  --status-success: #147a57;
+  --status-success-bg: #e7f5ef;
+  --status-warning: #a86512;
+  --status-warning-bg: #fcf4e3;
+  --status-error: #b93832;
+  --status-error-bg: #fbeae9;
+  --status-info: #1f5fbf;
+  --status-info-bg: #e8f0fd;
+
+  /* ---------- Selection, focus, overlays ---------- */
+  --selection-bg: rgba(31, 95, 191, 0.16);
+  --focus-ring: #1f5fbf;
+  --focus-shadow: 0 0 0 3px rgba(31, 95, 191, 0.32);
+  --scrim: rgba(7, 21, 40, 0.42);
+  --scrim-soft: rgba(7, 21, 40, 0.18);
+
+  /* ---------- Glass ---------- */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-outline: rgba(14, 34, 61, 0.08);
+  --glass-blur: 18px;
+  --glass-saturate: 1.25;
+
+  /* ---------- Gradients (whitelist only) ---------- */
+  --gradient-canvas-top-wash: linear-gradient(180deg, #f8fbff 0%, #ffffff 60%);
+  --gradient-hero-halo: radial-gradient(60% 55% at 50% 18%, rgba(31, 95, 191, 0.07), rgba(255, 255, 255, 0) 70%);
+  --gradient-glass-sheen: linear-gradient(120deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.68));
+
+  /* Module semantic helpers (set on module-scoped elements) */
+  --module-color: var(--brand-600);
+  --module-ink: var(--brand-700);
+  --module-soft: var(--brand-100);
+  --module-wash: var(--brand-50);
+  --module-line: var(--brand-200);
+
+  /* ---------- Typography ---------- */
+  --font-sans: var(--font-iransans), "Vazirmatn Variable", "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  --fs-display-xl: clamp(2.5rem, 1.55rem + 3.9vw, 4.25rem);
+  --lh-display-xl: 1.22;
+  --fs-display-lg: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --lh-display-lg: 1.24;
+  --fs-h1: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+  --lh-h1: 1.3;
+  --fs-h2: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+  --lh-h2: 1.38;
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --lh-h3: 1.45;
+  --fs-h4: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  --lh-h4: 1.5;
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --lh-lead: 1.8;
+  --fs-body-lg: 1.125rem;
+  --lh-body-lg: 1.85;
+  --fs-body: 1rem;
+  --lh-body: 1.85;
+  --fs-body-sm: 0.875rem;
+  --lh-body-sm: 1.75;
+  --fs-body-xs: 0.8125rem;
+  --lh-body-xs: 1.65;
+  --fs-overline: 0.75rem;
+  --lh-overline: 1.4;
+  --fs-button: 0.9375rem;
+  --lh-button: 1;
+  --fs-quote: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+  --lh-quote: 1.65;
+
+  /* ---------- Spacing & rhythm ---------- */
+  --section-y: clamp(72px, 10vw, 152px);
+  --container-pad: clamp(20px, 4vw, 40px);
+  --story-scene-min: 85svh;
+  --story-hold: 50svh;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1240px;
+  --container-narrow: 780px;
+  --container-wide: 1440px;
+
+  --header-height: 68px;
+  --header-height-scrolled: 62px;
+  --header-offset: 16px;
+
+  --sidebar-expanded: 248px;
+  --sidebar-collapsed: 72px;
+  --sidebar-mobile: 300px;
+  --assistant-dock-width: clamp(360px, 28vw, 420px);
+  --assistant-min-main: 420px;
+
+  /* ---------- Z-index ---------- */
+  --z-base: 0;
+  --z-story-visual: 10;
+  --z-story-progress: 20;
+  --z-header: 40;
+  --z-mega-menu: 50;
+  --z-drawer-dialog: 60;
+  --z-toast: 80;
+  --z-skip-link: 100;
+
+  /* ---------- Radii ---------- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-input: 12px;
+  --r-card: 24px;
+  --r-panel: 28px;
+  --r-xl: 36px;
+  --r-header: 24px;
+  --r-pill: 999px;
+
+  /* ---------- Shadows ---------- */
+  --sh-xs: 0 1px 2px rgba(14, 34, 61, 0.06);
+  --sh-sm: 0 2px 8px rgba(14, 34, 61, 0.06);
+  --sh-md: 0 8px 24px -8px rgba(14, 34, 61, 0.12);
+  --sh-lg: 0 20px 48px -16px rgba(14, 34, 61, 0.16);
+  --sh-xl: 0 32px 80px -24px rgba(14, 34, 61, 0.2);
+  --sh-glass: 0 12px 32px -12px rgba(14, 34, 61, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --sh-module: 0 18px 44px -20px rgba(14, 34, 61, 0.18);
+  --sh-focus: 0 0 0 3px rgba(31, 95, 191, 0.32);
+
+  /* ---------- Motion ---------- */
+  --dur-instant: 90ms;
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-moderate: 280ms;
+  --dur-slow: 420ms;
+  --dur-scene: 700ms;
+  --dur-cinematic: 1800ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --stagger-item: 40ms;
+  --stagger-scene: 60ms;
+  --distance-micro: 4px;
+  --distance-small: 8px;
+  --distance-medium: 16px;
+  --distance-large: 24px;
+
+  /* ---------- Accessibility ---------- */
+  --touch-min: 44px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+/* Module scopes: add data-module="asiyab|bejoor|ravi|sepidar|brand" */
+[data-module="asiyab"] {
+  --module-color: var(--asiyab-600);
+  --module-ink: var(--asiyab-700);
+  --module-soft: var(--asiyab-100);
+  --module-wash: var(--asiyab-50);
+  --module-line: var(--asiyab-200);
+}
+[data-module="bejoor"] {
+  --module-color: var(--bejoor-600);
+  --module-ink: var(--bejoor-700);
+  --module-soft: var(--bejoor-100);
+  --module-wash: var(--bejoor-50);
+  --module-line: var(--bejoor-200);
+}
+[data-module="ravi"] {
+  --module-color: var(--ravi-600);
+  --module-ink: var(--ravi-700);
+  --module-soft: var(--ravi-100);
+  --module-wash: var(--ravi-50);
+  --module-line: var(--ravi-200);
+}
+[data-module="sepidar"] {
+  --module-color: var(--sepidar-600);
+  --module-ink: var(--sepidar-700);
+  --module-soft: var(--sepidar-100);
+  --module-wash: var(--sepidar-50);
+  --module-line: var(--sepidar-200);
+}
+[data-module="brand"] {
+  --module-color: var(--brand-600);
+  --module-ink: var(--brand-700);
+  --module-soft: var(--brand-100);
+  --module-wash: var(--brand-50);
+  --module-line: var(--brand-200);
+}

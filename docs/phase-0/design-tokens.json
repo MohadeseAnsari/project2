@@ -1,0 +1,365 @@
+{
+  "$meta": {
+    "name": "TETRA Design Tokens",
+    "version": "1.0.0",
+    "phase": "Phase 0",
+    "description": "Canonical machine-readable mirror of docs/phase-0/02-design-system.md. Runtime CSS variables in src/styles/tokens.css must match these values (checked by scripts/check-tokens.mjs).",
+    "direction": "rtl",
+    "language": "fa",
+    "theme": "light-only"
+  },
+  "color": {
+    "white": "#FFFFFF",
+    "canvas": {
+      "soft": "#F7F9FC",
+      "tint": "#F1F5FA",
+      "wash": "#F8FBFF"
+    },
+    "ink": {
+      "200": "#E2E8F0",
+      "300": "#CBD5E1",
+      "400": "#A3B0C0",
+      "500": "#7B8BA0",
+      "600": "#5C6E84",
+      "700": "#33475F",
+      "900": "#0E223D"
+    },
+    "brand": {
+      "50": "#F2F7FE",
+      "100": "#E4EEFC",
+      "200": "#BBD4F8",
+      "400": "#5B97EB",
+      "500": "#2F74D8",
+      "600": "#1F5FBF",
+      "700": "#17477F",
+      "800": "#11335E",
+      "900": "#0B213F",
+      "950": "#071528"
+    },
+    "module": {
+      "asiyab": {
+        "50": "#F0FAFB",
+        "100": "#DDF4F6",
+        "200": "#B7E6EB",
+        "500": "#18A9B5",
+        "600": "#0A909D",
+        "700": "#087A86"
+      },
+      "bejoor": {
+        "50": "#F1FAF6",
+        "100": "#DFF3EC",
+        "200": "#B5E2D2",
+        "500": "#2C9F84",
+        "600": "#1A836A",
+        "700": "#146B55"
+      },
+      "ravi": {
+        "50": "#F6F4FD",
+        "100": "#ECE9FB",
+        "200": "#D6D0F7",
+        "500": "#8173E0",
+        "600": "#6657CE",
+        "700": "#5142B8"
+      },
+      "sepidar": {
+        "50": "#FEF9F1",
+        "100": "#FBF0DC",
+        "200": "#F5DDB4",
+        "500": "#D99A2E",
+        "600": "#B7791F",
+        "700": "#8F5B0D"
+      }
+    },
+    "status": {
+      "success": {
+        "fg": "#147A57",
+        "bg": "#E7F5EF"
+      },
+      "warning": {
+        "fg": "#A86512",
+        "bg": "#FCF4E3"
+      },
+      "error": {
+        "fg": "#B93832",
+        "bg": "#FBEAE9"
+      },
+      "info": {
+        "fg": "#1F5FBF",
+        "bg": "#E8F0FD"
+      }
+    },
+    "selection": {
+      "bg": "rgba(31, 95, 191, 0.16)"
+    },
+    "focus": {
+      "ring": "#1F5FBF",
+      "shadow": "0 0 0 3px rgba(31, 95, 191, 0.32)"
+    },
+    "scrim": {
+      "base": "rgba(7, 21, 40, 0.42)",
+      "soft": "rgba(7, 21, 40, 0.18)"
+    },
+    "glass": {
+      "bg": "rgba(255, 255, 255, 0.72)",
+      "bgStrong": "rgba(255, 255, 255, 0.86)",
+      "border": "rgba(255, 255, 255, 0.72)",
+      "outline": "rgba(14, 34, 61, 0.08)",
+      "blur": "18px",
+      "saturate": "1.25"
+    },
+    "gradients": {
+      "canvasTopWash": "linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 60%)",
+      "heroHalo": "radial-gradient(60% 55% at 50% 18%, rgba(31, 95, 191, 0.07), rgba(255, 255, 255, 0) 70%)",
+      "moduleSurface": "linear-gradient(160deg, var(--module-50) 0%, #FFFFFF 68%)",
+      "glassSheen": "linear-gradient(120deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.68))"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": "\"IRANSans\", \"Vazirmatn\", \"Segoe UI\", Tahoma, Arial, sans-serif"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700
+    },
+    "scale": {
+      "display-xl": {
+        "size": "clamp(2.5rem, 1.55rem + 3.9vw, 4.25rem)",
+        "lineHeight": 1.22,
+        "weight": 700,
+        "tracking": "0"
+      },
+      "display-lg": {
+        "size": "clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)",
+        "lineHeight": 1.24,
+        "weight": 700,
+        "tracking": "0"
+      },
+      "h1": {
+        "size": "clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem)",
+        "lineHeight": 1.3,
+        "weight": 700,
+        "tracking": "0"
+      },
+      "h2": {
+        "size": "clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem)",
+        "lineHeight": 1.38,
+        "weight": 500,
+        "tracking": "0"
+      },
+      "h3": {
+        "size": "clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem)",
+        "lineHeight": 1.45,
+        "weight": 500,
+        "tracking": "0"
+      },
+      "h4": {
+        "size": "clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem)",
+        "lineHeight": 1.5,
+        "weight": 500,
+        "tracking": "0"
+      },
+      "lead": {
+        "size": "clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem)",
+        "lineHeight": 1.8,
+        "weight": 400,
+        "tracking": "0"
+      },
+      "body-lg": {
+        "size": "1.125rem",
+        "lineHeight": 1.85,
+        "weight": 400,
+        "tracking": "0"
+      },
+      "body": {
+        "size": "1rem",
+        "lineHeight": 1.85,
+        "weight": 400,
+        "tracking": "0"
+      },
+      "body-sm": {
+        "size": "0.875rem",
+        "lineHeight": 1.75,
+        "weight": 400,
+        "tracking": "0"
+      },
+      "body-xs": {
+        "size": "0.8125rem",
+        "lineHeight": 1.65,
+        "weight": 400,
+        "tracking": "0"
+      },
+      "overline": {
+        "size": "0.75rem",
+        "lineHeight": 1.4,
+        "weight": 500,
+        "tracking": "0"
+      },
+      "button": {
+        "size": "0.9375rem",
+        "lineHeight": 1,
+        "weight": 500,
+        "tracking": "0"
+      },
+      "quote": {
+        "size": "clamp(1.375rem, 1.15rem + 1vw, 2rem)",
+        "lineHeight": 1.65,
+        "weight": 500,
+        "tracking": "0"
+      }
+    },
+    "measure": {
+      "headline": "44ch",
+      "lead": "56ch",
+      "body": "64ch",
+      "leadNarrow": "48ch"
+    }
+  },
+  "spacing": {
+    "base": "4px",
+    "scale": {
+      "0": "0px",
+      "1": "4px",
+      "2": "8px",
+      "3": "12px",
+      "4": "16px",
+      "5": "20px",
+      "6": "24px",
+      "8": "32px",
+      "10": "40px",
+      "12": "48px",
+      "16": "64px",
+      "20": "80px",
+      "24": "96px",
+      "30": "120px",
+      "40": "160px"
+    },
+    "sectionY": "clamp(72px, 10vw, 152px)",
+    "containerPadding": "clamp(20px, 4vw, 40px)",
+    "storySceneMinHeight": "85svh",
+    "storyHold": "50svh"
+  },
+  "layout": {
+    "container": {
+      "default": "1240px",
+      "narrow": "780px",
+      "wide": "1440px"
+    },
+    "grid": {
+      "columns": 12,
+      "gutterDesktop": "24px",
+      "gutterMobile": "16px"
+    },
+    "header": {
+      "height": "68px",
+      "heightScrolled": "62px",
+      "offsetTop": "16px",
+      "radius": "24px",
+      "workspaceTopbar": "60px"
+    },
+    "sidebar": {
+      "expanded": "248px",
+      "collapsed": "72px",
+      "mobileDrawer": "300px"
+    },
+    "assistantDock": {
+      "width": "clamp(360px, 28vw, 420px)",
+      "minMainWidth": "420px"
+    },
+    "breakpoints": {
+      "sm": "480px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1200px",
+      "2xl": "1440px"
+    },
+    "zIndex": {
+      "base": 0,
+      "storyVisual": 10,
+      "storyProgress": 20,
+      "header": 40,
+      "megaMenu": 50,
+      "drawerDialog": 60,
+      "toast": 80,
+      "skipLink": 100
+    }
+  },
+  "radius": {
+    "xs": "6px",
+    "sm": "10px",
+    "md": "14px",
+    "input": "12px",
+    "card": "24px",
+    "panel": "28px",
+    "xl": "36px",
+    "header": "24px",
+    "pill": "999px"
+  },
+  "shadow": {
+    "xs": "0 1px 2px rgba(14, 34, 61, 0.06)",
+    "sm": "0 2px 8px rgba(14, 34, 61, 0.06)",
+    "md": "0 8px 24px -8px rgba(14, 34, 61, 0.12)",
+    "lg": "0 20px 48px -16px rgba(14, 34, 61, 0.16)",
+    "xl": "0 32px 80px -24px rgba(14, 34, 61, 0.20)",
+    "glass": "0 12px 32px -12px rgba(14, 34, 61, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8)",
+    "module": "0 18px 44px -20px rgba(14, 34, 61, 0.18)",
+    "focus": "0 0 0 3px rgba(31, 95, 191, 0.32)"
+  },
+  "motion": {
+    "duration": {
+      "instant": "90ms",
+      "fast": "140ms",
+      "base": "200ms",
+      "moderate": "280ms",
+      "slow": "420ms",
+      "scene": "700ms",
+      "cinematic": "1800ms"
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "enter": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "scrub": 0.5
+    },
+    "spring": {
+      "ui": {
+        "type": "spring",
+        "stiffness": 320,
+        "damping": 34,
+        "mass": 0.8
+      },
+      "panel": {
+        "type": "spring",
+        "stiffness": 260,
+        "damping": 32,
+        "mass": 0.9
+      }
+    },
+    "stagger": {
+      "item": "40ms",
+      "scene": "60ms",
+      "maxItems": 6
+    },
+    "distance": {
+      "micro": "4px",
+      "small": "8px",
+      "medium": "16px",
+      "large": "24px"
+    }
+  },
+  "a11y": {
+    "touchTargetMin": "44px",
+    "focusRingWidth": "2px",
+    "focusRingOffset": "2px",
+    "contrastTarget": "WCAG 2.2 AA"
+  },
+  "artDirection": {
+    "isometricElevationDeg": 30,
+    "isometricYawMaxDeg": 8,
+    "cameraParallaxDesktop": 0.15,
+    "labelMaxDesktop": 6,
+    "labelMaxMobile": 4
+  }
+}
