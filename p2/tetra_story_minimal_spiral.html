@@ -1,0 +1,936 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e8ecf3">
+<title>تترا | از داده تا تصمیم</title>
+<meta name="description" content="تترا؛ زیرساخت، مدل‌های هوش مصنوعی و ابزارهای کار با اطلاعات سازمانی. از داده تا تصمیم.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+:root{
+  --ink:#171717;
+  --body:#555;
+  --muted:#929292;
+  --line:#e8e8eb;
+  --soft:#f7f7f9;
+  --max:1120px;
+  --gutter:clamp(18px,4.4vw,58px);
+  --assistant-w:326px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:'Vazirmatn',Tahoma,Arial,sans-serif;
+  font-size:15px;line-height:1.9;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:#171717;color:#fff}
+.container{width:min(var(--max),calc(100% - 2*var(--gutter)));margin-inline:auto}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:40px;padding:0 20px;border:1px solid #dedee3;border-radius:999px;
+  background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f7f7f9 52%,#ebebef 100%);
+  box-shadow:inset 0 1px 2px #fff,0 5px 13px #0000000a;
+  font-size:12px;font-weight:500;color:var(--body);white-space:nowrap;
+  transition:transform .22s,box-shadow .22s,border-color .22s,color .22s;
+}
+.btn:hover,.btn:focus-visible{
+  transform:translateY(-2px);border-color:#c9c9cf;color:var(--ink);
+  box-shadow:inset 0 1px 3px #fff,0 0 0 4px rgba(255,255,255,.95),0 0 27px rgba(255,255,255,1),0 7px 20px #00000012;outline:0;
+}
+.btn:active{transform:translateY(0);box-shadow:inset 0 1px 8px #d5d5da}
+.btn.primary{
+  color:#fff;border-color:#5a5a60;
+  background:radial-gradient(ellipse at 50% 0%,#777 0%,#303033 48%,#171719 100%);
+  box-shadow:inset 0 1px 2px #ffffff80,0 5px 16px #0002;
+}
+.btn.primary:hover,.btn.primary:focus-visible{color:#fff;border-color:#3a3a3f;box-shadow:inset 0 1px 4px #ffffffa0,0 0 0 4px #eee,0 0 28px #fff,0 7px 20px #0002}
+.btn.primary:active{box-shadow:inset 0 2px 10px #00000088}
+.btn.lg{height:45px;padding:0 24px;font-size:12.5px}
+.btn .ico-arr{width:15px;height:15px;flex:0 0 15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.btn:hover .ico-arr{transform:translateX(-3px)}
+.btn .ico-play{width:12px;height:12px;flex:0 0 12px;fill:currentColor;stroke:none}
+
+/* ---------- header: centered logo only ---------- */
+.header{
+  position:sticky;top:0;z-index:20;height:78px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(235,235,238,.7);
+}
+.nav-inner{display:flex;align-items:center;justify-content:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}
+.brand-mark{display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;color:var(--ink)}
+.brand-mark svg{width:24px;height:24px;display:block;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.brand strong{font-size:15px;font-weight:700;letter-spacing:.14em}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:calc(100svh - 78px);
+  padding-block:clamp(72px,10vh,120px) 65px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+}
+.hero-copy{max-width:780px;margin-inline:auto}
+.kicker{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-size:11px;color:#888;letter-spacing:.01em;
+}
+.kicker .dot{width:5px;height:5px;border-radius:50%;background:#a2a2a8}
+.hero h1{font-size:clamp(32px,4.5vw,53px);font-weight:600;line-height:1.65;letter-spacing:-.04em;color:var(--ink);margin:19px 0 16px}
+.hero p{font-size:14px;line-height:2.25;color:var(--body);max-width:650px;margin-inline:auto}
+.hero-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:27px}
+.scroll-hint{margin-top:37px;color:#aaa;font-size:10px;display:flex;justify-content:center;align-items:center;gap:10px}
+.scroll-hint:before,.scroll-hint:after{content:"";width:26px;height:1px;background:#ddd}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- story & spiral path ---------- */
+.story{position:relative;isolation:isolate;overflow:clip}
+.story-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.story-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.path-bg{stroke:#ededf0;stroke-width:1.4}
+.path-draw{stroke:#777;stroke-width:1.45;filter:drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 0 8px rgba(180,180,185,.3))}
+#pathDot{fill:#fff;stroke:#777;stroke-width:1.8;filter:drop-shadow(0 0 3px rgba(0,0,0,.14))}
+.chapters{position:relative;z-index:1}
+.chapter{position:relative;padding-block:clamp(34px,4vw,58px) 0}
+.chapter-grid{
+  position:relative;display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(72px,9vw,116px) minmax(0,1fr);
+  align-items:stretch;
+}
+.copy-side{grid-column:1;grid-row:1;min-width:0;padding-left:clamp(6px,2vw,30px)}
+.chapter[data-side="left"] .copy-side{grid-column:3;padding-left:0;padding-right:clamp(6px,2vw,30px)}
+.path-gutter{grid-column:2;grid-row:1;position:relative;min-height:100%}
+.marker{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:36px;height:36px;border:1px solid #e0e0e4;border-radius:50%;background:#fff;
+  box-shadow:inset 0 1px 2px #fff,0 3px 12px #0000000d;
+  display:grid;place-items:center;
+  color:#666;font-size:10px;font-weight:600;
+  transition:box-shadow .35s,border-color .35s,color .35s,transform .35s;
+  z-index:2;
+}
+.marker:after{content:attr(data-number);font-variant-numeric:tabular-nums}
+.chapter.active .marker{
+  border-color:#c4c4ca;color:var(--ink);
+  box-shadow:0 0 0 4px #fff,0 0 0 5px #e6e6ea,0 4px 14px #00000010;
+  transform:translate(-50%,-50%) scale(1.08);
+}
+.sticky-copy{position:sticky;top:19vh;z-index:2;max-width:440px;margin:0 0 8px}
+.chapter[data-side="left"] .sticky-copy{margin-right:auto}
+.chapter[data-side="right"] .sticky-copy{margin-left:auto}
+.stage{display:flex;align-items:center;gap:10px;margin-bottom:15px;font-size:10px;color:#999}
+.stage b{font-weight:600;color:#555;font-size:10.5px;letter-spacing:.08em}
+.stage i{display:block;width:23px;height:1px;background:#d2d2d7}
+.sticky-copy h2{font-size:clamp(21px,2.3vw,29px);font-weight:600;line-height:1.85;letter-spacing:-.025em;color:var(--ink);margin:0 0 20px}
+.live{display:flex;align-items:flex-start;gap:12px;min-height:96px;transition:opacity .3s ease,transform .3s ease}
+.live.is-idle,.live.switching{opacity:0;transform:translateY(6px)}
+.live-icon{
+  width:30px;height:30px;flex:0 0 30px;margin-top:4px;border:1px solid #e8e8eb;border-radius:50%;
+  display:grid;place-items:center;background:#fff;color:#666;
+  box-shadow:inset 0 1px 1px #fff,0 3px 9px #00000008;
+}
+.live-icon svg{width:16px;height:16px;display:block;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.live-icon.pop svg{animation:iconPop .45s cubic-bezier(.2,.9,.3,1.25)}
+.live-body{min-width:0;flex:1}
+.live-text{font-size:13px;line-height:2.2;color:var(--body);min-height:4.3em}
+.live-sub{font-size:10px;line-height:1.95;color:var(--muted);margin-top:7px;min-height:3.8em}
+.live-text.typing:after,.live-sub.typing:after{
+  content:"";display:inline-block;width:1.5px;height:1em;margin-inline-start:3px;
+  vertical-align:-.14em;background:#333;
+  animation:caret .8s steps(1) infinite;
+}
+.inline-products{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:17px;font-size:11px;color:#666}
+.inline-products span{display:inline-flex;align-items:center;gap:6px}
+.inline-products svg{width:14px;height:14px;stroke:#888;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.beat-track{position:relative}
+.beat{height:44svh;min-height:300px;pointer-events:none}
+.beat:last-child{height:36svh;min-height:260px}
+
+/* ---------- question overlay (one per station) ---------- */
+.veil{
+  position:fixed;inset:0;z-index:70;pointer-events:none;
+  background:rgba(255,255,255,.93);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  opacity:0;transition:opacity .34s ease;
+}
+body.asking .veil{opacity:1}
+.q-layer{position:fixed;inset:0;z-index:71;display:grid;place-items:center;padding:22px;pointer-events:none}
+.q-card{
+  width:min(100%,580px);text-align:center;
+  padding:clamp(28px,4.6vw,46px) clamp(22px,4vw,40px);
+  border:1px solid #e5e5e9;border-radius:20px;background:#fff;
+  box-shadow:0 28px 70px -28px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.03);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .36s ease,transform .42s cubic-bezier(.2,.8,.2,1);
+}
+body.asking .q-card{opacity:1;transform:none}
+.q-badge{
+  width:44px;height:44px;margin:0 auto 16px;border:1px solid #e2e2e6;border-radius:50%;
+  display:grid;place-items:center;background:#fafafb;color:#333;
+  font-size:20px;font-weight:600;line-height:1;
+}
+.q-label{font-size:10px;color:var(--muted);letter-spacing:.02em;margin-bottom:12px}
+.q-text{font-size:clamp(18px,2.3vw,24px);font-weight:600;line-height:1.95;color:var(--ink);margin:0}
+.q-progress{margin-top:26px;height:2px;border-radius:99px;background:#ececef;overflow:hidden}
+.q-progress span{display:block;height:100%;width:0;border-radius:inherit;background:#333}
+
+/* ---------- closing & footer ---------- */
+.closing{border-top:1px solid var(--line);padding-block:clamp(88px,12vw,140px) 100px;display:flex;justify-content:center}
+.closing-inner{max-width:720px;text-align:center}
+.closing h2{font-size:clamp(28px,3.5vw,42px);font-weight:600;letter-spacing:-.035em;line-height:1.75;color:var(--ink);margin:17px 0}
+.closing h2 em{font-style:normal;color:var(--ink)}
+.closing p{font-size:13px;color:var(--body);line-height:2.25;max-width:610px;margin:0 auto 25px}
+.closing .btn{margin-inline:auto}
+.footer{border-top:1px solid var(--line);padding:22px 15px 28px;display:flex;flex-direction:column;align-items:center;gap:7px;color:#999;font-size:10px}
+.footer-brand{display:flex;align-items:center;gap:6px;color:#333}
+.footer-brand .brand-mark{width:20px;height:20px;flex-basis:20px}
+.footer-brand .brand-mark svg{width:18px;height:18px}
+.footer-brand strong{font-size:12px;font-weight:700;letter-spacing:.14em}
+.footer small{font-size:9px;color:#aaa}
+
+/* ---------- assistant ---------- */
+.site-shell{
+  display:grid;grid-template-columns:minmax(0,1fr) 0;
+  min-height:100vh;direction:rtl;
+  transition:grid-template-columns .48s cubic-bezier(.2,.8,.2,1),gap .48s cubic-bezier(.2,.8,.2,1);
+}
+.site-shell.assistant-open{grid-template-columns:minmax(0,1fr) var(--assistant-w);gap:18px;padding-left:18px}
+.main-content{grid-column:1;grid-row:1;min-width:0;overflow:clip}
+.assistant-panel{
+  grid-column:2;grid-row:1;position:sticky;top:0;align-self:start;
+  height:100svh;width:100%;min-width:0;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(160deg,#fafafd 0%,#f2f2f5 100%);
+  border-right:1px solid #e7e7eb;
+  opacity:0;visibility:hidden;transform:translateX(-18px);
+  transition:opacity .28s,transform .4s,visibility .28s;
+  z-index:3;
+}
+.site-shell.assistant-open .assistant-panel{opacity:1;visibility:visible;transform:none}
+.assistant-head{padding:20px 18px 16px;border-bottom:1px solid #e4e4e8;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.assistant-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.bot-chip{
+  width:38px;height:38px;flex:0 0 38px;border:1px solid #e2e2e6;border-radius:50%;
+  display:grid;place-items:center;background:#fff;color:#333;
+  box-shadow:inset 0 1px 2px #fff,0 3px 9px #00000008;
+}
+.bot-svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.assistant-brand strong{font-size:13px;font-weight:700;color:var(--ink)}
+.assistant-close{
+  width:30px;height:30px;flex:0 0 30px;border:1px solid #e2e2e6;border-radius:50%;
+  display:grid;place-items:center;background:#fff;color:#777;font-size:17px;line-height:1;
+  transition:border-color .2s,color .2s;
+}
+.assistant-close:hover{color:var(--ink);border-color:#cfcfd4}
+.assistant-body{flex:1;min-height:0;overflow:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px}
+.chat-row{display:flex;align-items:flex-start;gap:8px}
+.chat-avatar{
+  width:24px;height:24px;flex:0 0 24px;border:1px solid #e2e2e6;border-radius:50%;
+  display:grid;place-items:center;background:#fff;color:#444;font-size:11px;
+}
+.chat-avatar .bot-svg{width:14px;height:14px}
+.chat-bubble{
+  max-width:calc(100% - 34px);padding:10px 12px;
+  border:1px solid #e5e5e9;border-radius:13px 13px 13px 4px;
+  background:rgba(255,255,255,.85);font-size:11px;line-height:2;color:#555;
+  box-shadow:0 4px 12px #00000006;
+}
+.chat-row.user-row{justify-content:flex-start}
+.chat-row.user-row .chat-avatar{order:2;background:#242424;color:#fff;border-color:#242424}
+.chat-row.user-row .chat-bubble{background:#e8e8eb;border-color:#e8e8eb;color:#333;border-radius:13px 13px 4px 13px}
+.typing-bubble{display:inline-flex;align-items:center;gap:4px;padding:13px 14px}
+.typing-bubble i{width:4px;height:4px;border-radius:50%;background:#999;animation:dotBounce 1.1s ease-in-out infinite}
+.typing-bubble i:nth-child(2){animation-delay:.16s}
+.typing-bubble i:nth-child(3){animation-delay:.32s}
+.quick-prompts{padding:9px 14px 12px;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #e8e8eb}
+.quick-prompts button{
+  border:1px solid #e1e1e5;border-radius:999px;background:#fff;
+  font-size:10px;padding:6px 10px;color:#666;
+  transition:color .2s,border-color .2s,box-shadow .2s;
+}
+.quick-prompts button:hover{color:#222;border-color:#cfcfd4;box-shadow:0 0 0 3px #fff,0 0 17px #fff}
+.assistant-compose{
+  margin:0 13px 14px;padding:5px 6px 5px 9px;
+  display:flex;align-items:center;gap:8px;
+  border:1px solid #dedee3;border-radius:999px;background:#fff;
+  box-shadow:0 4px 15px #0000000a;
+}
+.assistant-compose input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:11px;padding:7px 4px;color:#333}
+.assistant-compose input::placeholder{color:#aaa}
+.send-button{
+  width:31px;height:31px;flex:0 0 31px;border:0;border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 25%,#555,#171717 70%);color:#fff;
+  box-shadow:0 0 0 1px #555,0 4px 10px #0002;
+  font-size:17px;line-height:1;transition:transform .2s,box-shadow .2s;
+}
+.send-button:hover{transform:translateY(-1px)}
+.assistant-tab{
+  position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:35;
+  display:flex;align-items:center;gap:9px;padding:8px 13px 8px 9px;
+  border:1px solid #e2e2e6;border-radius:999px;background:rgba(255,255,255,.9);
+  box-shadow:0 5px 18px rgba(0,0,0,.07),inset 0 1px 0 #fff;
+  font-size:11px;font-weight:500;color:#555;cursor:pointer;
+  transition:opacity .25s,transform .25s,box-shadow .25s;
+}
+.assistant-tab:hover{color:var(--ink);box-shadow:0 0 0 5px rgba(255,255,255,.75),0 0 24px #fff,0 7px 22px rgba(0,0,0,.1)}
+.assistant-tab .tab-orb{
+  width:26px;height:26px;flex:0 0 26px;border:1px solid #e8e8eb;border-radius:50%;
+  display:grid;place-items:center;background:#fff;color:#333;
+}
+.assistant-tab .bot-svg{width:15px;height:15px}
+.site-shell.assistant-open ~ .assistant-tab{opacity:0;pointer-events:none;transform:translate(-12px,-50%)}
+
+/* ---------- keyframes ---------- */
+@keyframes iconPop{0%{transform:scale(.55) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes qBar{from{width:0}to{width:100%}}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes dotBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){:root{--assistant-w:300px}}
+@media(max-width:860px){
+  .site-shell{display:block}
+  .site-shell.assistant-open{padding:0;gap:0}
+  .assistant-panel{
+    position:fixed;inset:auto 10px 10px 10px;top:auto;
+    height:min(74svh,600px);width:auto;z-index:60;
+    border:1px solid #e7e7eb;border-radius:18px;
+    transform:translateY(18px);
+  }
+  .site-shell.assistant-open .assistant-panel{transform:none}
+  .assistant-tab{left:14px;bottom:14px;top:auto;transform:none}
+  .site-shell.assistant-open ~ .assistant-tab{transform:translateY(12px)}
+}
+@media(max-width:760px){
+  .header{height:64px}
+  .brand strong{font-size:13px}
+  .brand-mark{width:22px;height:22px;flex-basis:22px}
+  .brand-mark svg{width:20px;height:20px}
+  .hero{min-height:auto;padding-block:70px 58px}
+  .hero h1{font-size:clamp(25px,6.6vw,36px);line-height:1.75;margin-top:18px}
+  .hero p{font-size:12.5px}
+  .hero-actions{gap:10px;margin-top:24px}
+  .btn.lg{height:42px;padding:0 18px;font-size:12px}
+  .chapter{padding-block:28px 0}
+  .chapter-grid{grid-template-columns:46px minmax(0,1fr)}
+  .path-gutter{grid-column:1}
+  .copy-side,.chapter[data-side="left"] .copy-side{grid-column:2;grid-row:1;padding:0}
+  .marker{width:30px;height:30px;font-size:9px}
+  .sticky-copy,.chapter[data-side="left"] .sticky-copy,.chapter[data-side="right"] .sticky-copy{
+    top:76px;margin:0;max-width:none;
+  }
+  .sticky-copy h2{font-size:19px;line-height:1.85;margin-bottom:15px}
+  .live{min-height:108px;gap:10px}
+  .live-icon{width:28px;height:28px;flex-basis:28px}
+  .live-text{font-size:12.5px}
+  .live-sub{font-size:10px}
+  .beat{height:56svh;min-height:330px}
+  .beat:last-child{height:46svh;min-height:290px}
+  .q-card{border-radius:16px;padding:26px 20px}
+  .q-badge{width:40px;height:40px;font-size:18px;margin-bottom:12px}
+  .closing{padding-block:64px 60px}
+  .closing h2{font-size:27px}
+  .closing p{font-size:12px}
+  .footer{padding-bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="q-layer" id="questionLayer" aria-live="polite" aria-hidden="true">
+  <div class="q-card">
+    <div class="q-badge" aria-hidden="true">؟</div>
+    <div class="q-label" id="qLabel"></div>
+    <p class="q-text" id="qText"></p>
+    <div class="q-progress" aria-hidden="true"><span id="qBar"></span></div>
+  </div>
+</div>
+
+<div class="site-shell assistant-open" id="siteShell">
+  <main class="main-content" id="top">
+
+    <header class="header">
+      <nav class="container nav-inner" aria-label="ناوبری اصلی">
+        <a class="brand" href="#top" aria-label="تترا">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5 20.5 19h-17zM12 3.5V19M7.4 19l4.6-6.2 4.6 6.2"/></svg>
+          </span>
+          <strong>TETRA</strong>
+        </a>
+      </nav>
+    </header>
+
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <div class="kicker"><span class="dot" aria-hidden="true"></span> هوش مصنوعی برای سازمان‌ها</div>
+        <h1>اطلاعات سازمانت همه‌جا هست؛<br>اما چطور از آن استفاده می‌کنی؟</h1>
+        <p>تترا زیرساخت پردازشی، مدل‌های هوش مصنوعی و ابزارهای کار با اطلاعات را متناسب با نیاز سازمانت فراهم می‌کند؛ از داده‌های پراکنده تا استفاده در کار واقعی.</p>
+        <div class="hero-actions">
+          <a class="btn primary lg" href="https://ai.tetra.ir/#contact" target="_blank" rel="noopener">
+            درخواست دمو
+            <svg class="ico-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+          </a>
+          <a class="btn lg" href="#story">
+            <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            دیدن مسیر تترا
+          </a>
+        </div>
+        <div class="scroll-hint">برای دیدن مسیر، اسکرول کن</div>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-label="مسیر داستان تترا">
+      <svg class="story-svg" id="storySvg" aria-hidden="true" preserveAspectRatio="none">
+        <path class="path-bg" id="pathBg"></path>
+        <path class="path-draw" id="pathDraw"></path>
+        <circle id="pathDot" r="6" cx="0" cy="0"></circle>
+      </svg>
+      <div class="chapters" id="storyChapters"></div>
+    </section>
+
+    <section class="closing container" id="contact">
+      <div class="closing-inner reveal">
+        <div class="kicker"><span class="dot" aria-hidden="true"></span> حاصل مسیر تترا</div>
+        <h2><em>از داده تا تصمیم</em></h2>
+        <p>هر سازمان شرایط و نیازهای خودش را دارد. بیا مسئله واقعی سازمانت را بررسی کنیم و ببینیم چه ترکیبی از زیرساخت، مدل و ابزارها برای آن مناسب است.</p>
+        <a class="btn primary lg" href="https://ai.tetra.ir/#contact" target="_blank" rel="noopener">
+          درخواست جلسه و دمو
+          <svg class="ico-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.5 20.5 19h-17zM12 3.5V19M7.4 19l4.6-6.2 4.6 6.2"/></svg>
+        </span>
+        <strong>TETRA</strong>
+      </div>
+      <small>از داده تا تصمیم</small>
+    </footer>
+  </main>
+
+  <aside class="assistant-panel" id="assistantPanel" aria-label="دستیار تترا">
+    <div class="assistant-head">
+      <div class="assistant-brand">
+        <span class="bot-chip" aria-hidden="true">
+          <svg class="bot-svg" viewBox="0 0 24 24"><rect x="5" y="8.5" width="14" height="11" rx="3.2"/><path d="M12 8.5V5"/><circle cx="12" cy="3.6" r="1.3"/><circle cx="9.4" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M9.5 16.4h5M3 12v3.2M21 12v3.2"/></svg>
+        </span>
+        <strong>دستیار تترا</strong>
+      </div>
+      <button class="assistant-close" id="assistantClose" type="button" aria-label="بستن دستیار">×</button>
+    </div>
+    <div class="assistant-body" id="assistantMessages" aria-live="polite">
+      <div class="chat-row assistant-row">
+        <span class="chat-avatar" aria-hidden="true">
+          <svg class="bot-svg" viewBox="0 0 24 24"><rect x="5" y="8.5" width="14" height="11" rx="3.2"/><path d="M12 8.5V5"/><circle cx="12" cy="3.6" r="1.3"/><circle cx="9.4" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M9.5 16.4h5M3 12v3.2M21 12v3.2"/></svg>
+        </span>
+        <div class="chat-bubble">سلام! درباره تترا، محصولات یا مسئله سازمانت بپرس.</div>
+      </div>
+    </div>
+    <div class="quick-prompts" aria-label="پرسش‌های پیشنهادی">
+      <button data-prompt="تترا دقیقاً چه کاری برای سازمان ما انجام می‌دهد؟" type="button">تترا چه کاری انجام می‌دهد؟</button>
+      <button data-prompt="محصول‌های تترا را معرفی کن." type="button">معرفی محصولات</button>
+      <button data-prompt="برای شروع، چه راهکاری مناسب سازمان ماست؟" type="button">از کجا شروع کنیم؟</button>
+    </div>
+    <form class="assistant-compose" id="assistantForm">
+      <input aria-label="متن پرسش" autocomplete="off" id="assistantInput" placeholder="سؤال خود را بنویسید..." type="text">
+      <button aria-label="ارسال پیام" class="send-button" type="submit">↑</button>
+    </form>
+  </aside>
+</div>
+
+<button class="assistant-tab" id="assistantOpen" type="button" aria-expanded="true" aria-controls="assistantPanel">
+  <span class="tab-orb" aria-hidden="true">
+    <svg class="bot-svg" viewBox="0 0 24 24"><rect x="5" y="8.5" width="14" height="11" rx="3.2"/><path d="M12 8.5V5"/><circle cx="12" cy="3.6" r="1.3"/><circle cx="9.4" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M9.5 16.4h5M3 12v3.2M21 12v3.2"/></svg>
+  </span>
+  <span>دستیار تترا</span>
+</button>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------------- icons ---------------- */
+  const ICONS = {
+    file:'<path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6"/>',
+    database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    archive:'<path d="M3 5h18v4H3zM5 9v11h14V9M9 13h6"/>',
+    server:'<rect x="4" y="3" width="16" height="7" rx="1"/><rect x="4" y="14" width="16" height="7" rx="1"/><path d="M8 6.5h.01M8 17.5h.01M12 6.5h5M12 17.5h5"/>',
+    gpu:'<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M7 2v3m5-3v3m5-3v3M7 19v3m5-3v3m5-3v3"/>',
+    brain:'<path d="M12 4a3 3 0 0 0-5.8 1.1A3.5 3.5 0 0 0 4 11a3.5 3.5 0 0 0 2 6.1A3 3 0 0 0 12 19zM12 4a3 3 0 0 1 5.8 1.1A3.5 3.5 0 0 1 20 11a3.5 3.5 0 0 1-2 6.1A3 3 0 0 1 12 19zM12 4v16"/>',
+    flask:'<path d="M9 3h6M10 3v6l-5.5 9.2A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.8L14 9V3M8 15h8"/>',
+    workflow:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="m7.3 10.8 9.4-4.6M7.3 13.2l9.4 4.6"/>',
+    scan:'<path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M4 12h16M8 9h8"/>',
+    audio:'<rect x="4" y="9" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="14" rx="1"/><rect x="17" y="8" width="3" height="8" rx="1"/>',
+    filter:'<path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+    newspaper:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4"/>',
+    message:'<path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/>',
+    code:'<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/>',
+    package:'<path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9"/>',
+    users:'<path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.5a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20"/>',
+    filecheck:'<path d="M6 3h8l4 4v14H6zM14 3v5h5m-10 7 2 2 4-4"/>',
+    lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    robot:'<rect x="5" y="8.5" width="14" height="11" rx="3.2"/><path d="M12 8.5V5"/><circle cx="12" cy="3.6" r="1.3"/><circle cx="9.4" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M9.5 16.4h5M3 12v3.2M21 12v3.2"/>'
+  };
+  const iconSvg = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS.file) + '</svg>';
+
+  /* ---------------- story data: question -> paragraph answer ---------------- */
+  const STATIONS = [
+    {
+      num:'۰۱', tag:'مسئله', side:'right',
+      title:'برای رسیدن به یک پاسخ، باید چند منبع را کنار هم ببینی.',
+      beats:[
+        {icon:'file', q:'وقتی می‌خواهی وضعیت کسب‌وکار را بررسی کنی، اطلاعات از کجا می‌آید؟', a:'بخشی از اطلاعات در فایل‌ها و اسناد سازمان نگهداری می‌شود.', sub:'قراردادها، گزارش‌ها، نامه‌ها و فایل‌های روزمره.'},
+        {icon:'database', q:'بقیه اطلاعات سازمان کجاست؟', a:'بخشی دیگر در نرم‌افزارها و پایگاه‌های داده قرار دارد.', sub:'هر سامانه، بخش مشخصی از عملیات را ثبت می‌کند.'},
+        {icon:'globe', q:'آیا همه اطلاعات مهم داخل سازمان است؟', a:'اطلاعات مهم دیگری هم بیرون از سازمان منتشر می‌شود.', sub:'خبرها، تغییرات بازار و منابع تخصصی.'},
+        {icon:'archive', q:'پس چرا رسیدن به یک گزارش کامل این‌قدر طول می‌کشد؟', a:'پیدا کردن و کنار هم گذاشتن این اطلاعات، زمان می‌برد.', sub:'مسئله فقط داشتن اطلاعات نیست؛ دسترسی و استفاده از آن‌هاست.'}
+      ]
+    },
+    {
+      num:'۰۲', tag:'راهکار Full-Stack', side:'left',
+      title:'برای استفاده عملی از هوش مصنوعی، فقط یک مدل کافی نیست.',
+      beats:[
+        {icon:'server', q:'برای استفاده عملی از هوش مصنوعی از کجا شروع می‌کنیم؟', a:'ابتدا نیاز پردازشی، کاربران و محدودیت‌های سازمان بررسی می‌شود.', sub:'نوع داده، تعداد کاربران، امنیت و سطح دسترسی.'},
+        {icon:'gpu', q:'بعد از بررسی نیازها، چه چیزی آماده می‌شود؟', a:'زیرساخت پردازشی و تجهیزات موردنیاز طراحی و مستقر می‌شود.', sub:'سرورها و GPU در محیط مورد توافق؛ در صورت نیاز در شبکه داخلی.'},
+        {icon:'brain', q:'مدل‌های زبانی چطور سر کار می‌آیند؟', a:'مدل‌های زبانی مناسب انتخاب و روی زیرساخت راه‌اندازی می‌شوند.', sub:'محیط اجرا و تنظیمات متناسب با نیاز سازمان آماده می‌شود.'},
+        {icon:'flask', q:'می‌شود قبل از استقرار، عملکرد مدل‌ها را دید؟', a:'پیش از استقرار هم می‌توان کیفیت و عملکرد مدل‌ها را آزمایش کرد.', sub:'تا انتخاب مدل با نیاز واقعی سازمان هماهنگ باشد.'},
+        {icon:'workflow', q:'بعد از آماده شدن زیرساخت و مدل‌ها چه می‌شود؟', a:'بعد ابزارهای لازم برای کار با اطلاعات و فرایندهای سازمان فراهم می‌شوند.', sub:'زیرساخت، مدل و ابزار؛ سه بخش یک راهکار متناسب.'}
+      ]
+    },
+    {
+      num:'۰۳', tag:'آسیاب', side:'right',
+      title:'اول باید اطلاعات پنهان در اسناد را قابل استفاده کرد.',
+      beats:[
+        {icon:'file', q:'آسیاب با فایل‌های سازمان چه می‌کند؟', a:'متن فایل‌های Word، Excel، PDF و قالب‌های پشتیبانی‌شده استخراج می‌شود.', sub:'محتوا از قالب‌های مختلف به شکل قابل پردازش درمی‌آید.'},
+        {icon:'scan', q:'اگر اطلاعات فقط داخل تصویر یا صفحه اسکن‌شده باشد؟', a:'متن تصاویر و صفحات اسکن‌شده با OCR خوانده می‌شود.', sub:'اطلاعاتی که فقط در تصویر یا اسکن مانده بود.'},
+        {icon:'audio', q:'فایل‌های صوتی هم قابل استفاده می‌شوند؟', a:'فایل‌های صوتی به متن تبدیل می‌شوند.', sub:'گفتار هم به محتوای قابل جست‌وجو تبدیل می‌شود.'},
+        {icon:'filter', q:'بعد از استخراج، با محتوا چه می‌شود؟', a:'محتوا پاک‌سازی و برای پردازش‌های بعدی آماده می‌شود.', sub:'از جمله آماده‌سازی برداری و دسته‌بندی محتوا.'},
+        {icon:'database', q:'آخرین مقصد این اطلاعات کجاست؟', a:'اطلاعات پردازش‌شده در پایگاه داده ذخیره می‌شود.', sub:'تا در مراحل بعدی جست‌وجو و استفاده شود.'}
+      ]
+    },
+    {
+      num:'۰۴', tag:'بجور', side:'left',
+      title:'همه اطلاعات مهم، داخل سازمان نیست.',
+      beats:[
+        {icon:'globe', q:'برای رصد اطلاعات بیرون سازمان از کجا شروع می‌کنی؟', a:'موضوع‌ها و منابعی را که برای سازمان اهمیت دارند مشخص می‌کنی.', sub:'وب‌سایت‌ها، RSS، خبرگزاری‌ها و منابع قابل اتصال.'},
+        {icon:'calendar', q:'جمع‌آوری اطلاعات از این منابع چطور انجام می‌شود؟', a:'اطلاعات از این منابع به‌صورت زمان‌بندی‌شده جمع‌آوری می‌شود.', sub:'بدون نیاز به بررسی دستی و مداوم همه منابع.'},
+        {icon:'filter', q:'از میان انبوه مطالب، چه چیزی نگه داشته می‌شود؟', a:'مطالب مرتبط با موضوعات موردنظر شناسایی و پردازش می‌شوند.', sub:'تمرکز روی آنچه برای سازمان اهمیت دارد.'},
+        {icon:'newspaper', q:'با حجم زیاد خبرها چه کار می‌کند؟', a:'حجم زیادی از خبرها و مطالب بیرونی قابل مدیریت می‌شود.', sub:'تا اطلاعات مهم در میان مطالب روزانه گم نشوند.'}
+      ]
+    },
+    {
+      num:'۰۵', tag:'راوی', side:'right',
+      title:'از پایگاه داده، به زبان خودت سؤال بپرس.',
+      beats:[
+        {icon:'database', q:'راوی از کجا می‌داند داده‌های تو چه ساختاری دارند؟', a:'راوی ساختار پایگاه داده و ارتباط میان اطلاعات را در نظر می‌گیرد.', sub:'جدول‌ها، ستون‌ها، رابطه‌ها و تعاریف کسب‌وکار.'},
+        {icon:'message', q:'برای پرسیدن سؤال از پایگاه داده چه باید بلد باشی؟', a:'سؤال را به زبان طبیعی مطرح می‌کنی.', sub:'برای پرس‌وجو، لازم نیست SQL بلد باشی.'},
+        {icon:'code', q:'بعد از پرسیدن سؤال چه اتفاقی می‌افتد؟', a:'پرسش به SQL تبدیل می‌شود و روی پایگاه داده اجرا می‌شود.', sub:'با اتصال و آماده‌سازی ساختار داده.'},
+        {icon:'search', q:'نتیجه چطور به دست تو می‌رسد؟', a:'نتیجه به زبان قابل فهم به تو برمی‌گردد.', sub:'پاسخ بر پایه داده واقعی پایگاه داده است.'}
+      ]
+    },
+    {
+      num:'۰۶', tag:'دستیار سپیدار', side:'left',
+      title:'اطلاعات عملیاتی باید در دسترس‌تر باشد.',
+      beats:[
+        {icon:'package', q:'کارشناس فروش چطور به اطلاعات کالا و موجودی می‌رسد؟', a:'کالاها، قیمت‌ها و موجودی انبار در دسترس کاربران قرار می‌گیرد.', sub:'برای پاسخ‌گویی و کارهای روزمره.'},
+        {icon:'users', q:'اطلاعات مشتریان و فاکتورها چطور؟', a:'اطلاعات مشتریان و سوابق فاکتورها ساده‌تر بررسی می‌شود.', sub:'متناسب با سطح دسترسی هر کاربر.'},
+        {icon:'filecheck', q:'تهیه پیش‌فاکتور و گزارش چطور سریع‌تر می‌شود؟', a:'گزارش‌ها بررسی و پیش‌فاکتور آماده می‌شود.', sub:'ثبت نهایی از مسیر ارتباط با سپیدار انجام می‌شود.'},
+        {icon:'lock', q:'کنترل دسترسی و همگام‌سازی با سپیدار چطور است؟', a:'کاربران، سطح دسترسی و وضعیت همگام‌سازی مدیریت می‌شود.', sub:'سپیدار همچنان سامانه اصلی ثبت اطلاعات باقی می‌ماند.'}
+      ]
+    },
+    {
+      num:'۰۷', tag:'اتصال اجزا', side:'right',
+      title:'محصول‌ها مستقل‌اند؛ اما می‌توانند کنار هم کار کنند.',
+      products:[['file','آسیاب'],['globe','بجور'],['message','راوی'],['package','دستیار سپیدار']],
+      beats:[
+        {icon:'file', q:'آسیاب در مسیر کلی چه نقشی دارد؟', a:'آسیاب اطلاعات داخل اسناد را استخراج و آماده می‌کند.', sub:'محتوای فایل‌ها به داده قابل استفاده نزدیک می‌شود.'},
+        {icon:'globe', q:'بجور چه بخشی از مسیر را پوشش می‌دهد؟', a:'بجور اطلاعات بیرونی را از منابع وب جمع‌آوری می‌کند.', sub:'تا اتفاقات بیرون سازمان هم دیده شوند.'},
+        {icon:'search', q:'راوی چطور به این اطلاعات وصل می‌شود؟', a:'راوی امکان پرس‌وجو و تحلیل داده‌های آماده را فراهم می‌کند.', sub:'در صورت تعریف اتصال و آماده‌سازی ساختار داده.'},
+        {icon:'workflow', q:'دستیار سپیدار کجای این مسیر است؟', a:'دستیار سپیدار دسترسی به اطلاعات عملیاتی را ساده‌تر می‌کند.', sub:'محصولات مستقل‌اند و متناسب با نیاز کنار هم قرار می‌گیرند.'},
+        {icon:'plus', q:'آیا از همان ابتدا باید همه محصولات را داشته باشی؟', a:'لازم نیست همه محصولات را از ابتدا تهیه کنی.', sub:'از یک نیاز مشخص شروع کن و به‌مرور گسترش بده.'}
+      ]
+    }
+  ];
+
+  const storyHost = document.getElementById('storyChapters');
+  storyHost.innerHTML = STATIONS.map((s, si) => `
+    <article class="chapter" data-side="${s.side}" data-station="${si}">
+      <div class="container chapter-grid">
+        <div class="copy-side">
+          <div class="sticky-copy">
+            <div class="stage"><b>${s.num}</b><i></i><span>${s.tag}</span></div>
+            <h2>${s.title}</h2>
+            <div class="live is-idle" data-live>
+              <div class="live-icon" data-icon aria-hidden="true"></div>
+              <div class="live-body">
+                <div class="live-text" data-text></div>
+                <div class="live-sub" data-sub></div>
+              </div>
+            </div>
+            ${s.products ? `<div class="inline-products">${s.products.map(p => `<span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p[0]]}</svg>${p[1]}</span>`).join('')}</div>` : ''}
+          </div>
+          <div class="beat-track">
+            ${s.beats.map((b, bi) => `<div class="beat" data-station="${si}" data-beat="${bi}"></div>`).join('')}
+          </div>
+        </div>
+        <div class="path-gutter"><div class="marker" data-number="${s.num}"></div></div>
+      </div>
+    </article>`).join('');
+
+  /* ---------------- elements & state ---------------- */
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const story = document.getElementById('story');
+  const svg = document.getElementById('storySvg');
+  const bgPath = document.getElementById('pathBg');
+  const drawPath = document.getElementById('pathDraw');
+  const pathDot = document.getElementById('pathDot');
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const beats = [...document.querySelectorAll('.beat')];
+
+  const qLayer = document.getElementById('questionLayer');
+  const qLabel = document.getElementById('qLabel');
+  const qText = document.getElementById('qText');
+  const qBar = document.getElementById('qBar');
+
+  let pathLength = 1;
+  let triggers = [];
+  let activeBeatEl = null;
+  const timers = new Set();
+
+  function later(fn, ms) {
+    const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+    timers.add(id);
+    return id;
+  }
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers.clear();
+  }
+  function splitSentences(text) {
+    return text.match(/[^.!؟…]+[.!؟…]+\s*|[^.!؟…]+$/g) || [text];
+  }
+
+  /* ---------------- typewriter ---------------- */
+  function typeInto(el, text, done) {
+    el.textContent = '';
+    el.classList.add('typing');
+    if (reduced) {
+      el.textContent = text;
+      el.classList.remove('typing');
+      if (done) done();
+      return;
+    }
+    const parts = splitSentences(text);
+    let pi = 0, ci = 0;
+    const step = () => {
+      if (pi >= parts.length) {
+        el.classList.remove('typing');
+        if (done) done();
+        return;
+      }
+      const part = parts[pi];
+      if (ci < part.length) {
+        const ch = part[ci++];
+        el.textContent += ch;
+        later(step, ch === ' ' ? 32 : 25);
+      } else {
+        pi++; ci = 0;
+        later(step, pi < parts.length ? 420 : 70);
+      }
+    };
+    step();
+  }
+
+  /* ---------------- question -> answer flow ----------------
+     Only the first beat of each station opens the question card
+     (one card per station = 7 total); later beats in the same
+     station just swap the paragraph text. */
+  function ask(entry) {
+    clearTimers();
+    const st = STATIONS[entry.si];
+    const b = st.beats[entry.bi];
+    const chapter = chapters[entry.si];
+
+    chapters.forEach((c, i) => c.classList.toggle('active', i === entry.si));
+    chapter.querySelector('[data-live]').classList.add('switching');
+
+    if (entry.bi > 0) {
+      document.body.classList.remove('asking');
+      qLayer.setAttribute('aria-hidden', 'true');
+      later(() => {
+        if (activeBeatEl === entry.el) revealAnswer(chapter, b);
+      }, reduced ? 20 : 300);
+      return;
+    }
+
+    qLabel.textContent = `ایستگاه ${st.num} · ${st.tag}`;
+    qText.textContent = b.q;
+    const hold = reduced ? 700 : Math.min(2600, 1150 + b.q.length * 24);
+
+    qBar.style.animation = 'none';
+    void qBar.offsetWidth;
+    qBar.style.animation = `qBar ${hold}ms linear forwards`;
+
+    qLayer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('asking');
+
+    later(() => {
+      document.body.classList.remove('asking');
+      later(() => {
+        qLayer.setAttribute('aria-hidden', 'true');
+        if (activeBeatEl === entry.el) revealAnswer(chapter, b);
+      }, reduced ? 20 : 420);
+    }, hold);
+  }
+
+  function revealAnswer(chapter, b) {
+    const live = chapter.querySelector('[data-live]');
+    const ico = chapter.querySelector('[data-icon]');
+    const textEl = chapter.querySelector('[data-text]');
+    const subEl = chapter.querySelector('[data-sub]');
+
+    ico.innerHTML = iconSvg(b.icon);
+    ico.classList.remove('pop');
+    void ico.offsetWidth;
+    ico.classList.add('pop');
+
+    live.classList.remove('is-idle', 'switching');
+    subEl.textContent = '';
+    subEl.classList.remove('typing');
+
+    typeInto(textEl, b.a, () => {
+      if (b.sub) typeInto(subEl, b.sub);
+    });
+  }
+
+  /* ---------------- spiral path ---------------- */
+  function f(n) { return Math.round(n * 100) / 100; }
+
+  function makePath() {
+    if (!story) return;
+    const W = story.clientWidth;
+    const H = story.offsetHeight;
+    if (!W || !H) return;
+    const srect = story.getBoundingClientRect();
+    const pts = chapters.map(ch => {
+      const m = ch.querySelector('.marker').getBoundingClientRect();
+      return { x: m.left - srect.left + m.width / 2, y: m.top - srect.top + m.height / 2 };
+    });
+    if (!pts.length) return;
+
+    const mobile = innerWidth <= 760;
+    const r = mobile ? 24 : 34;
+    const p0 = pts[0];
+    let d = `M ${f(p0.x)} -2`;
+    d += ` C ${f(p0.x)} ${f(p0.y * 0.45)}, ${f(p0.x - r)} ${f(p0.y * 0.78)}, ${f(p0.x - r)} ${f(p0.y)}`;
+    d += ` A ${r} ${r} 0 0 0 ${f(p0.x + r)} ${f(p0.y)}`;
+
+    for (let i = 0; i < pts.length; i++) {
+      const cur = pts[i];
+      const fromX = cur.x + r, fromY = cur.y;
+      if (i < pts.length - 1) {
+        const nxt = pts[i + 1];
+        const dy = nxt.y - cur.y;
+        const toX = nxt.x - r, toY = nxt.y;
+        d += ` C ${f(fromX)} ${f(fromY + dy * 0.42)}, ${f(toX)} ${f(toY - dy * 0.42)}, ${f(toX)} ${f(toY)}`;
+        d += ` A ${r} ${r} 0 0 0 ${f(nxt.x + r)} ${f(nxt.y)}`;
+      } else {
+        const dy = H - cur.y;
+        d += ` C ${f(fromX)} ${f(fromY + dy * 0.45)}, ${f(cur.x)} ${f(H - dy * 0.18)}, ${f(cur.x)} ${f(H + 2)}`;
+      }
+    }
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.height = H + 'px';
+    bgPath.setAttribute('d', d);
+    drawPath.setAttribute('d', d);
+    pathLength = drawPath.getTotalLength();
+    drawPath.style.strokeDasharray = pathLength;
+    drawPath.style.strokeDashoffset = pathLength;
+
+    buildTriggers();
+    updatePath();
+    pickBeat();
+  }
+
+  function buildTriggers() {
+    triggers = [];
+    chapters.forEach((ch, si) => {
+      const chBeats = ch.querySelectorAll('.beat');
+      const copy = ch.querySelector('.copy-side');
+      const sticky = ch.querySelector('.sticky-copy');
+      const base = copy.getBoundingClientRect().top + scrollY;
+      triggers.push({ si, bi: 0, el: chBeats[0], top: base + sticky.offsetTop - 30 });
+      chBeats.forEach((b, bi) => {
+        if (!bi) return;
+        const rect = b.getBoundingClientRect();
+        triggers.push({ si, bi, el: b, top: rect.top + scrollY + rect.height / 2 });
+      });
+    });
+    triggers.sort((a, b) => a.top - b.top);
+  }
+
+  function pickBeat() {
+    const vc = scrollY + innerHeight / 2;
+    let hit = null;
+    for (let i = 0; i < triggers.length; i++) {
+      if (triggers[i].top <= vc) hit = triggers[i]; else break;
+    }
+    if (!hit) { activeBeatEl = null; return; }
+    if (hit.el === activeBeatEl) return;
+    activeBeatEl = hit.el;
+    ask(hit);
+  }
+
+  function updatePath() {
+    if (!story || !drawPath) return;
+    const rect = story.getBoundingClientRect();
+    const total = story.offsetHeight || 1;
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.54 - rect.top) / total));
+    drawPath.style.strokeDashoffset = pathLength * (1 - p);
+    if (pathDot) {
+      if (p > 0.001 && p < 0.999) {
+        const pt = drawPath.getPointAtLength(pathLength * p);
+        pathDot.setAttribute('cx', pt.x);
+        pathDot.setAttribute('cy', pt.y);
+        pathDot.style.opacity = '1';
+      } else {
+        pathDot.style.opacity = '0';
+      }
+    }
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      updatePath();
+      pickBeat();
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+
+  let resizeTimer;
+  function relayout() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(makePath, 140);
+  }
+  addEventListener('resize', relayout);
+  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(story);
+  addEventListener('load', () => requestAnimationFrame(makePath));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(makePath));
+  makePath();
+
+  /* ---------------- reveal ---------------- */
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver(items => items.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('show'); revealObs.unobserve(x.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(x => revealObs.observe(x));
+  } else {
+    document.querySelectorAll('.reveal').forEach(x => x.classList.add('show'));
+  }
+
+  /* ---------------- assistant ---------------- */
+  const shell = document.getElementById('siteShell');
+  const openBtn = document.getElementById('assistantOpen');
+  const closeBtn = document.getElementById('assistantClose');
+  const messages = document.getElementById('assistantMessages');
+  const form = document.getElementById('assistantForm');
+  const input = document.getElementById('assistantInput');
+
+  function setAssistant(open, focus = true) {
+    shell.classList.toggle('assistant-open', open);
+    openBtn.setAttribute('aria-expanded', String(open));
+    if (open && focus && !matchMedia('(max-width:860px)').matches) {
+      setTimeout(() => input && input.focus({ preventScroll: true }), 360);
+    }
+    setTimeout(makePath, 560);
+  }
+  if (matchMedia('(max-width:860px)').matches) setAssistant(false, false);
+  openBtn.addEventListener('click', () => setAssistant(true));
+  closeBtn.addEventListener('click', () => setAssistant(false));
+
+  const ROBOT_CHAT = ICONS.robot;
+  function addMessage(text, who = 'assistant') {
+    const row = document.createElement('div');
+    row.className = 'chat-row ' + (who === 'user' ? 'user-row' : 'assistant-row');
+    const avatar = document.createElement('span');
+    avatar.className = 'chat-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    if (who === 'user') {
+      avatar.textContent = '●';
+    } else {
+      avatar.innerHTML = '<svg class="bot-svg" viewBox="0 0 24 24">' + ROBOT_CHAT + '</svg>';
+    }
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble';
+    bubble.textContent = text;
+    row.append(avatar, bubble);
+    messages.append(row);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function replyFor(q) {
+    const s = q.toLowerCase();
+    if (s.includes('محصول') || s.includes('آسیاب') || s.includes('بجور') || s.includes('راوی') || s.includes('سپیدار')) {
+      return 'چهار بخش اصلی در داستان تترا معرفی شده‌اند: آسیاب برای استخراج و آماده‌سازی محتوای اسناد، بجور برای پایش و گردآوری اطلاعات وب، راوی برای پرس‌وجو و تحلیل داده‌های پایگاه داده، و دستیار سپیدار برای دسترسی ساده‌تر به اطلاعات عملیاتی سپیدار. این بخش‌ها می‌توانند متناسب با نیاز سازمان مستقل یا در کنار هم استفاده شوند.';
+    }
+    if (s.includes('زیرساخت') || s.includes('مدل') || s.includes('امن') || s.includes('full')) {
+      return 'راهکار تترا فقط نصب یک مدل نیست. ابتدا نوع داده، تعداد کاربران، نیاز پردازشی، امنیت و سطح دسترسی بررسی می‌شود. سپس زیرساخت و تجهیزات مناسب طراحی و مستقر می‌شوند، مدل‌های زبانی انتخاب و راه‌اندازی می‌شوند و ابزارهای کار با اطلاعات در اختیار سازمان قرار می‌گیرند.';
+    }
+    if (s.includes('شروع') || s.includes('نیاز') || s.includes('سازمان')) {
+      return 'بهتر است از یک مسئله واقعی و مشخص شروع کنیم. اگر مسئله شما جست‌وجو در اسناد است، آسیاب می‌تواند نقطه شروع باشد. اگر به رصد اطلاعات بیرونی نیاز دارید، بجور مناسب‌تر است. برای پرس‌وجو از داده‌های ساخت‌یافته، راوی و برای کارهای عملیاتی مرتبط با سپیدار، دستیار سپیدار مطرح می‌شود. بعد می‌توان اجزای دیگر را اضافه کرد.';
+    }
+    if (s.includes('تترا') || s.includes('چیست') || s.includes('کار')) {
+      return 'تترا مجموعه‌ای از زیرساخت پردازشی، مدل‌های هوش مصنوعی و ابزارهای کار با اطلاعات را متناسب با نیاز سازمان فراهم می‌کند. هدف این است که اطلاعات پراکنده از اسناد، پایگاه‌های داده و منابع بیرونی به دانش قابل استفاده، تحلیل و اقدام تبدیل شوند.';
+    }
+    return 'می‌توانم درباره زیرساخت Full-Stack تترا، محصولات آسیاب، بجور، راوی و دستیار سپیدار، یا انتخاب نقطه شروع برای یک سازمان توضیح بدهم. اگر مسئله سازمانت را در یک یا دو جمله بگویی، مسیر مناسب را مشخص‌تر می‌کنیم.';
+  }
+
+  function send(text) {
+    const q = (text || '').trim();
+    if (!q) return;
+    addMessage(q, 'user');
+    input.value = '';
+    const typing = document.createElement('div');
+    typing.className = 'chat-row assistant-row';
+    typing.innerHTML = '<span class="chat-avatar" aria-hidden="true"><svg class="bot-svg" viewBox="0 0 24 24">' + ROBOT_CHAT + '</svg></span><div class="chat-bubble typing-bubble" aria-label="در حال پاسخ"><i></i><i></i><i></i></div>';
+    messages.append(typing);
+    messages.scrollTop = messages.scrollHeight;
+    setTimeout(() => {
+      typing.remove();
+      addMessage(replyFor(q), 'assistant');
+    }, 520);
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); send(input.value); });
+  document.querySelectorAll('[data-prompt]').forEach(btn => btn.addEventListener('click', () => send(btn.dataset.prompt)));
+})();
+</script>
+</body>
+</html>
